@@ -1,6 +1,6 @@
 {
   "name": "bonziworld_e_server",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Server for the BonziWORLD Enhanced chat client.",
   "author": "Cosmic",
   "private": true,
@@ -18,14 +18,14 @@
     "start": "node server.js"
   },
   "engines": {
-    "node": ">=19"
+    "node": ">=18"
   },
   "dependencies": {
     "axios": "^0.27.2",
     "bad-words": "^3.0.4",
     "body-parser": "^1.20.1",
     "cookie-parser": "^1.4.6",
-    "discord-webhook-node": "^1.1.8",
+    "discord.js": "^14.11.0",
     "express": "^4.16.4",
     "fs-extra": "^7.0.1",
     "got": "^12.5.0",

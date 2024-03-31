@@ -1,5 +1,3 @@
-// Code by ItzCrazyScout, CosmicStar98 and 'HOST'
-// Private :-)
 const log = require("./log.js").log;
 const Ban = require("./ban.js");
 const Utils = require("./utils.js");
@@ -23,17 +21,17 @@ if (isReplit === true) {
 }
 
 process.on("uncaughtException", (err) => {
-        console.log(err.stack);
-        throw err;
+    console.log(err.stack);
+    throw err;
 });
 
 
 // fuck off bozoworlders!
 function sanitizeHTML(string){
 return string
-    .replaceAll("&",  "&amp;")
+    //.replaceAll("&",  "&amp;")
     .replaceAll("#",  "&num;")
-    //.replaceAll("'",  "&apos;")
+    .replaceAll("'",  "&apos;")
     .replaceAll("\"", "&quot;");
 }
 function sanitizeHTML2(string){
@@ -44,43 +42,26 @@ return string
     .replaceAll("\"", "&quot;");
 }
 
-var onCooldown = false;
-var onloginCooldown = false;
-var registerCool = false;
-var registerCooldwn;
+function getBonziHEXColor(color) {
+	let hex=0xAB47BC;
+	if(color=="purple"){return 0xAB47BC}else if(color=="magenta"){return 0xFF00FF}else if(color=="pink"){return 0xF43475}else if(color=="blue"){return 0x3865FF}else if(color=="cyan"){return 0x00ffff}else if(color=="red"){return 0xf44336}else if(color=="orange"){return 0xFF7A05}else if(color=="green"){return 0x4CAF50}else if(color=="lime"){return 0x55FF11}else if(color=="yellow"){return 0xF1E11E}else if(color=="brown"){return 0xCD853F}else if(color=="black"){return 0x424242}else if(color=="grey"){return 0x828282}else if(color=="white"){return 0xEAEAEA}else if(color=="ghost"){return 0xD77BE7}else{return hex}
+}
+
 let roomsPublic = [];
 let rooms = {};
-let usersAll = [];
-let sockets = [];
-var ips = [];
 var noflood = [];
-let mutes = Ban.mutes;
 
 
-var Filter = require('bad-words'),
-    filter = new Filter();
-
-// https://stackoverflow.com/questions/3144711/find-the-time-left-in-a-settimeout
-function getTimeLeft(timeout) {
-    return Math.ceil((timeout._idleStart + timeout._idleTimeout - Date.now()) / 1000);
-}
-// https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/random
-function getRandomInt(min, max) {
-    min = Math.ceil(min);
-    max = Math.floor(max);
-    return Math.floor(Math.random() * (max - min) + min); // The maximum is exclusive and the minimum is inclusive
-}
-
-exports.beat = function () {
-    io.on("connection", function (socket) {
-            if(socket.handshake.query.version == settings.version && socket.handshake.query.channel == settings.channel) {
-                new User(socket);
-            } else {
-                io.use((socket, next) => {
-                    next(new Error('authentication_failed'));
-                    setTimeout(() => { socket.disconnect(true); }, 3000);
-                });
-            }
+exports.beat = () => {
+    io.on("connection", (socket) => {
+        if (socket.handshake.query.version == settings.version && socket.handshake.query.channel == settings.channel) {
+            new User(socket);
+        } else {
+            io.use((socket, next) => {
+                next(new Error('authentication_failed'));
+                setTimeout(() => { socket.disconnect(true) }, 3000);
+            });
+        }
     });
 };
 
@@ -126,8 +107,9 @@ var settingsSantize = {
 };
 
 const { join } = require("path");
-const { Webhook, MessageBuilder } = require("discord-webhook-node");
-const hook = new Webhook("https://discord.com/api/webhooks/1083988635415752775/SHI5W5WO0b7eKyUCNOofpBYQwRBAzB8xptwjNFo0gqe4Pxg5aEFR5hudlPQmCEBf8wBu");
+const { EmbedBuilder, WebhookClient } = require('discord.js');
+
+const hook = new WebhookClient({url: "https://discord.com/api/webhooks/1083988635415752775/SHI5W5WO0b7eKyUCNOofpBYQwRBAzB8xptwjNFo0gqe4Pxg5aEFR5hudlPQmCEBf8wBu"});
 
 
 var stickers = {
@@ -147,7 +129,6 @@ var stickers = {
     kiddie: "kiddie",
     big_bonzi: "you picked the wrong room id fool!",
     lol: "lol",
-    flip: "fuck you",
     sans: "fuck you",
     crybaby: "crybaby",
 };
@@ -265,9 +246,9 @@ let godword_random = Math.floor((Math.random() * 1000000000000000) + 10);
 if (isReplit === true) {
 	console.log('Godword:', godword_random)
 
-	setInterval(function() {
-		console.log('Godword:', godword_random)
-	}, 60 * 1000); 
+	setInterval(() => {
+        console.log('Godword:', godword_random);
+    }, 60 * 1000); 
 }
 
 
@@ -307,13 +288,13 @@ let userCommands = {
             rng: Math.random()
         });
     },
-	changelog: function () {
-		this.socket.emit('alert', { title: "Changelog", msg: '<ul><li>Initial Release.\n', button:"Ok", sanitize: true });
-	},
-	effect: function (...txt) {
-		if (txt[0] == "remove") txt = [""]
-		this.public.effect = txt.join(" ")
-	},
+    changelog: function () {
+            this.socket.emit('alert', { title: "Changelog", msg: '<ul><li>Initial Release.\n', button:"Ok", sanitize: true });
+    },
+    effect: function (...txt) {
+            if (txt[0] == "remove") txt = [""]
+            this.public.effect = txt.join(" ")
+    },
     sticker: function (sticker) {
         if (Object.keys(stickers).includes(sticker)) {
             this.room.emit("talk", {
@@ -340,13 +321,10 @@ let userCommands = {
             "my cock is 6 ft so ladies please suck it",
             "please make pope free",
             "whats that color",
-            "I got a question. but it's a serious, yes, serious thing that I have to say! AAAAAAAAAAA! I! am! not! made! by! Pixel works! Pixel works doesn't make microsoft agent videos! Kieran G&A Doesn't exist! Anymore! So, if you guys keep mocking me that i am made by Pixel works (Originally Aqua) or Kieran G&A, then i am gonna commit kill you! huff, puff, that is all.",
             "This PC cannot run Windows 11. The processor isn't supported for Windows 11. While this PC doesn't meet the system requirements, you'll keep getting Windows 10 Updates.",
-            "I made Red Brain Productions, and i deny that i am made by Pixelworks",
             "100. Continue.",
             "418. I'm a teapot.",
             "I am SonicFan08 and i like Norbika9Entertainment and grounded videos! Wow! I also block people who call me a gotard!",
-            "When BonziWORLD leaks your memory, your system will go AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "Bonkey sugar. Anything that makes one physically satisfied. By extension, anything good or desirable. The following are examples of things which are most certainly bonkey sugar...",
             "i like to harass bonziworld fans on bonziworld",
             "there is a fucking white bird in my chest please get him out",
@@ -355,12 +333,11 @@ let userCommands = {
             "i make gore art out of dream as fucking usual",
             "yummy yummy two letter object in my tummy! yummy in my tummy! i pretend to be david and terrorize the fuck out of my friends!",
             "why the fuck are you hating Twitter?! what did they do to you?!",
-            "seamus has a weird- NO YOU FUCKING DONT! YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY! [[ IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII",
             "This is not a test. You have been caught as a 'funny child harassment' moment. you will be banned. You got banned! Why? Being retarded? IDK. You literally harass BonziWORLD Fans. How dare you!",
             "fingerprinting on bonzi.world is giving out your location! real! not fake!",
-            "how many fucking times have i told you? GIVE ME THE MARIO 64 BETA ROM NOW NOW NOW NOW NOW NOW NOW NOW NOW NOW NOW NOW NOW NOW NOW NOW NOW NOW NOW NOW NOW NOW NOW NOW NOW NOW NOW NOW NOW NOW!",
-            "<p hidden> i have nothing to say </p>",
-            "Yeah, of course " + this.public.name + " wants me to use /wtf. [[???????????]] Hah hah! Look at the stupid " + this.public.color + " Microsoft Agent character embarassing himself! Fuck you. It isn't funny.",
+            "how many fucking times have i told you? GIVE ME THE MARIO 64 BETA ROM NOW NOW NOW NOW NOW NOW NOW NOW NOW NOW NOW NOW NOW NOW NOW NOW NOW!",
+            "no comment",
+            `Yeah, of course ${this.public.name} wants me to use /wtf. [[???????????]] Hah hah! Look at the stupid ${this.public.color} Microsoft Agent character embarassing himself! Fuck you. It isn't funny.`,
             "I am getting fucking tired of you using this command. Fucking take a break already!",
             "DeviantArt",
             "You're a [['fVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVkjng]] asshole!",
@@ -397,14 +374,12 @@ let userCommands = {
             "i use hotswap for my xbox 360",
             "i boycotted left 4 dead 2",
             "CAN U PLZ UNBAN ME PLZ PLZ PLZ PLZ PLZ PLZ PLZ PLZ",
-            "Hey, " + this.public.name + " You're a fucking asshole!",
-            "Damn, " + this.public.name + " really likes /wtf",
+            `Hey, ${this.public.name} You're a fucking asshole!`,
+            `Damn, ${this.public.name} really likes /wtf`,
             "I use an leaked build of Windows 11 on my computer.",
             "Do you know how much /wtf quotes are there?",
             "Fun Fact: You're a fucking asshole",
             "i watch body inflation videos on youtube",
-            "ItzCrazyScout, No! More like.... ekfheiophjeodxenwobifuodhndoxnwsiohbdeiowdhn2werifhwefief! He banned euhdeioqwdheiwohjixzojqsioh r23oipwshnwq! End of rant.",
-            "Pro Hacker: NEAGEUR! [[llllllllllllll]] NEAGEUR!",
             "i play left 4 dead games 24/7",
             "i am so cool. i shit on people, add reactions  that make fun of users on discord, and abuse my admin powers. i am really so cool.",
             "This product will not operate when connected to a device which makes unauthorized copies. Please refer to your instruction booklet for more information.",
@@ -425,13 +400,12 @@ let userCommands = {
             "Sorry, i don't want you anymore.",
             "Twitter Cancel Culture! Twitter Cancel Culture! Twitter Cancel Culture! Twitter Cancel Culture! Twitter Cancel Culture!",
             "cry about it",
-            "<p hidden>[[??????????????????????????????????????????????????????????????????????????????????????]] Hello? Is anyone there? Please help me!</p>",
             "SyntaxError: Unexpected string",
             "i post random gummibar videos on bonziworld",
             "i support meatballmars",
             "PLEASE GIVE THIS VIDEO LIKES!!!!! I CANNOT TAKE IT ANYMORE!",
             "I WILL MAKE A BAD VIDEO OUT OF YOU! GRRRRRRRRRRRR!",
-            "Muted",
+            "Muted!",
             "i keep watching doodland like forever now",
             "i mined diamonds with a wooden pickaxe",
             "i kept asking for admin and now i got muted",
@@ -447,7 +421,7 @@ let userCommands = {
             "i used inspect element and now i got hate",
             "hi i am vacbedlover want to show my sexual fetish. I just kept evading my ban on collabvm to act like a forkie.",
             "i watch the potty song and now people are calling me a pottytard",
-            "bonziworld reacts to... zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+            "bonziworld reacts to... zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
             "i am danieltr52 the clown and i have inflation fetish",
             "i watch nature on pbs",
             "i post thomas theme song and now people are calling me a thomastard",
@@ -468,12 +442,12 @@ let userCommands = {
             "This PC cannot run Windows 11. The processor isn't supported for Windows 11. While this PC doesn't meet the system requirements, you'll keep getting Windows 10 Updates.",
             "I made Red Brain Productions, and i deny that i am made by Pixelworks",
             "I am SonicFan08 and i like Norbika9Entertainment and grounded videos! Wow! I also block people who call me a gotard!",
-            "When BonziWORLD leaks your memory, your system will go AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "When BonziWORLD leaks your memory, your system will go AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             "i post i got banned on bonziworld and now i got hate",
             "i post babytv and now people are calling me a babytvtard",
             "i post sf08 news and now i got hate",
             "i listen to spongebob theme song and now i got hate",
-	    "What the fuck did you just fucking say about me, you little bitch? I'll have you know I graduated top of my class in the Navy Seals, and I've been involved in numerous secret raids on Al-Quaeda, and I have over 300 confirmed kills. I am trained in gorilla warfare and I'm the top sniper in the entire US armed forces. You are nothing to me but just another target. I will wipe you the fuck out with precision the likes of which has never been seen before on this Earth, mark my fucking words. You think you can get away with saying that shit to me over the Internet? Think again, fucker. As we speak I am contacting my secret network of spies across the USA and your IP is being traced right now so you better prepare for the storm, maggot. The storm that wipes out the pathetic little thing you call your life. You're fucking dead, kid. I can be anywhere, anytime, and I can kill you in over seven hundred ways, and that's just with my bare hands. Not only am I extensively trained in unarmed combat, but I have access to the entire arsenal of the United States Marine Corps and I will use it to its full extent to wipe your miserable ass off the face of the continent, you little shit. If only you could have known what unholy retribution your little 'clever' comment was about to bring down upon you, maybe you would have held your fucking tongue. But you couldn't, you didn't, and now you're paying the price, you goddamn idiot. I will shit fury all over you and you will drown in it. You're fucking dead, skiddo."
+            "What the fuck did you just fucking say about me, you little bitch? I'll have you know I graduated top of my class in the Navy Seals, and I've been involved in numerous secret raids on Al-Quaeda, and I have over 300 confirmed kills. I am trained in gorilla warfare and I'm the top sniper in the entire US armed forces. You are nothing to me but just another target. I will wipe you the fuck out with precision the likes of which has never been seen before on this Earth, mark my fucking words. You think you can get away with saying that shit to me over the Internet? Think again, fucker. As we speak I am contacting my secret network of spies across the USA and your IP is being traced right now so you better prepare for the storm, maggot. The storm that wipes out the pathetic little thing you call your life. You're fucking dead, kid. I can be anywhere, anytime, and I can kill you in over seven hundred ways, and that's just with my bare hands. Not only am I extensively trained in unarmed combat, but I have access to the entire arsenal of the United States Marine Corps and I will use it to its full extent to wipe your miserable ass off the face of the continent, you little shit. If only you could have known what unholy retribution your little 'clever' comment was about to bring down upon you, maybe you would have held your fucking tongue. But you couldn't, you didn't, and now you're paying the price, you goddamn idiot. I will shit fury all over you and you will drown in it. You're fucking dead, skiddo."
         ];
         var num = Math.floor(Math.random() * wtf.length);
         this.room.emit("talk", {
@@ -559,11 +533,6 @@ let userCommands = {
                 guid: this.guid,
        });
     },
-    "wave": function () {
-        this.room.emit("wave", {
-            guid: this.guid,
-        });
-    },
     "shrug": function () {
         this.room.emit("shrug", {
             guid: this.guid,
@@ -574,12 +543,6 @@ let userCommands = {
             guid: this.guid,
         });
     },
-    "backflip": function(swag) {
-        this.room.emit("backflip", {
-            guid: this.guid,
-            swag: swag == "swag",
-        });
-    },
     "sad": function() {
         this.room.emit("sad", {
             guid: this.guid,
@@ -588,6 +551,12 @@ let userCommands = {
     "think": function() {
         this.room.emit("think", {
             guid: this.guid,
+        });
+    },
+    "backflip": function(swag) {
+        this.room.emit("backflip", {
+            guid: this.guid,
+            swag: swag == "swag",
         });
     },
     toppestjej: function () {
@@ -657,13 +626,13 @@ let userCommands = {
             this.socket.emit("alert", "The user you are trying to ban left. Get dunked on nerd");
         }
     },
-	"unban": function(ip) {
+    "unban": function(ip) {
         if (this.private.runlevel < 3) {
             this.socket.emit("alert", "This command requires administrator privileges");
             return;
         }
-		Ban.removeBan(ip)
-		console.log('unbanned ' + ip);
+        Ban.removeBan(ip)
+        console.log(`unbanned ${ip}`);
     },
     nofuckoff: function (data) {
         if (this.private.runlevel < 3) {
@@ -675,7 +644,7 @@ let userCommands = {
             guid: data,
         });
         var user = this;
-        setTimeout(function () {
+        setTimeout(() => {
             let pu = user.room.getUsersPublic()[data];
             if (pu && pu.color) {
                 let target;
@@ -688,7 +657,7 @@ let userCommands = {
                     target.disconnect();
                     target.socket.emit("kick", {
                         reason: "No fuck off<br><br><video style='border-radius: 3px;' src=\"https://cdn.discordapp.com/attachments/954050025170825237/1025126830845472798/DankVideo15.mp4\" autoplay loop width=380>",
-						//reason: "No fuck off<br><audio style='display: none;' src=\"/sfx/no_fuck_off.mp3\" autoplay loop width=380>",
+                        //reason: "No fuck off<br><audio style='display: none;' src=\"/sfx/no_fuck_off.mp3\" autoplay loop width=380>",
                     });
                 }, 380);
             } else {
@@ -702,30 +671,14 @@ let userCommands = {
             return;
         }
 		Ban.warn(ip, reason)
-		console.log('warning to ' + ip + ' ' + reason);
+		console.log(`Sending warning to ${ip} ${reason}.`);
     },
     "report": function (ip, name, reason) {
 		Ban.addReport(ip, name, reason, this.public.name, this.room.rid);
     },
     godlevel: function () {
-        this.socket.emit("alert", "Your godlevel is: " + this.private.runlevel + ".");
+        this.socket.emit("alert", `Your godlevel is: ${this.private.runlevel}.`);
     },
-	behh: function () {
-		this.room.emit("talk", {
-			text: "Behh is the worst message! \
-        It's horrendous and spammy. I hate it. \
-        The point of messages are to show thoughts, but what thought does this show? \
-        Do you just wake up in the morning and think \"wow, I really feel like a massive fucking behh today\"? \
-        It's useless. I hate it. It just provokes a deep rooted anger within me whenever I hear it. \
-        I want to drive on over to fucking onutes house and kill him. If this was a skin I'd push it off a fucking cliff. \
-        People just say behh as if it's funny. It's not. Behh deserves to die. \
-        It deserves to have his smug little sound smashed in with a hammer. \
-        Oh wow, it's a nonsense, how fucking hilarious, I'll use it in every message I post. NO. STOP IT. It deserves to burn in hell. \
-        Why is it so goddamn dumb. You're a 4 letter work, you have no life goals, you will never accomplish anything in life apart from pissing me off. \
-        When you die nobody will mourn. I hope you die",
-			guid: this.guid
-		})
-	},
     "linux": "passthrough",
     "pawn": "passthrough",
     "bees": "passthrough",
@@ -741,13 +694,13 @@ let userCommands = {
         }
         this.room.updateUser(this);
     },
-	pope: function() {
-		if (this.private.runlevel === 3) { // removing this will cause chaos
-			this.public.color = "pope";
-			this.room.updateUser(this);
-		} else {
-			this.socket.emit("alert", "Ah ah ah! You didn't say the magic word!")
-		}
+    pope: function() {
+        if (this.private.runlevel === 3) { // removing this will cause chaos
+            this.public.color = "pope";
+            this.room.updateUser(this);
+        } else {
+            this.socket.emit("alert", "Ah ah ah! You didn't say the magic word!")
+        }
     },
     "asshole": function() {
         this.room.emit("asshole", {
@@ -804,33 +757,19 @@ let userCommands = {
         if (argsString.includes("\"")) {
             return;
         }
+        if (argsString.trim().match(/f\s+u\s+n\s+e/gi)) {return}
+        if (argsString.trim().match(/fune/gi)) {return}
+        if (argsString.trim().match(/(\S*)(bonzi|bonziworld).(lol|ga|tk|cf|net|org)/gi)) {return}
+        if (argsString.trim().match(/(\S*)(bonzi).(com)/gi)) {return}
+        if (argsString.trim().match(/(\S*)(encyclopediadramatica.online\/BonziWORLD)/gi)) {return}
+        if (argsString.trim().match(/http:\/\//gi)) {return}
+        if (argsString.trim().match(/https:\/\//gi)) {return}
+        if (argsString.trim().match(/(discord.gg\/|discord.gg)/gi)) {return}
+        if (argsString.trim().match(/(discord.com\/|discord.com)/gi)) {return}
+        if (argsString.includes("@")) {return}
 
         let name = argsString || this.room.prefs.defaultName;
         this.public.name = this.private.sanitize ? sanitize(name) : name;
-        this.room.updateUser(this);
-    },
-    "status": function() {
-        let argsString = Utils.argsString(arguments);
-        if (argsString.length > this.room.prefs.status_limit)
-            return;
-        if (argsString.includes("{COLOR}")) {
-            argsString = this.public.color;
-        }
-        if (argsString.includes("{NAME}")) {
-            argsString = sanitizeHTML2(this.public.name);
-        }
-        if (argsString.includes("{ROOM}")) {
-            argsString = sanitizeHTML2(this.room.rid.slice(0,16));
-        }
-        if (argsString.includes("\"")) {
-            return;
-        }
-        if (argsString.includes("'")) {
-            return;
-        }
-
-        let status = argsString;
-        this.public.status = this.private.sanitize ? sanitize(status) : status;
         this.room.updateUser(this);
     },
     broadcast: function (...text) {
@@ -838,11 +777,11 @@ let userCommands = {
             this.socket.emit("alert", "This command requires administrator privileges");
             return;
         }
-		if(text.join(' ') == "" || text.join(' ') == "undefined" || text.join(' ') == "null" || text.join(' ') == null) {
-			return;
-		} else {
-			this.room.emit("broadcast", { msg: text.join(' '), sanitize: false, title: "Broadcast from " + this.public.name });
-		}
+        if(text.join(' ') == "" || text.join(' ') == "undefined" || text.join(' ') == "null" || text.join(' ') == null) {
+            return;
+        } else {
+            this.room.emit("broadcast", { msg: text.join(' '), sanitize: false, title: `Broadcast from ${this.public.name}` });
+        }
     },
     limit: function (room_num) {
         if (this.private.runlevel < 3) {
@@ -858,7 +797,7 @@ let userCommands = {
 
         this.prefs.room_max = room_num;
 
-        this.room.emit("alert", "The max limit of this room is now " + this.prefs.room_max);
+        this.room.emit("alert", `The max limit of this room is now ${this.prefs.room_max}`);
     },
     "pitch": function(pitch) {
         pitch = parseInt(pitch);
@@ -890,21 +829,21 @@ let userCommands = {
         
         this.room.updateUser(this);
     },
-	"group": function (...text) {
-		text = text.join(" ")
-		if (text) {
-			this.private.group = text + ""
-			this.socket.emit("alert", "joined the group")
-			return
-		}
-		this.socket.emit("alert", "enter a group id")
-	},
-	startyping: function () {
-		this.room.emit("typing", { guid: this.guid })
-	},
-	stoptyping: function () {
-		this.room.emit("stoptyping", { guid: this.guid })
-	},
+    "group": function (...text) {
+        text = text.join(" ")
+        if (text) {
+            this.private.group = `${text}`
+            this.socket.emit("alert", "joined the group")
+            return
+        }
+        this.socket.emit("alert", "enter a group id")
+    },
+    startyping: function () {
+        this.room.emit("typing", { guid: this.guid })
+    },
+    stoptyping: function () {
+        this.room.emit("stoptyping", { guid: this.guid })
+    },
     "dm":function(...text){
         text = text.join(" ")
         text = sanitize(text,settingsSantize)
@@ -916,7 +855,7 @@ let userCommands = {
             if(this.private.group === n.private.group){
                 n.socket.emit("talk",{
                     guid:this.guid,
-                    text:"<small><i>Only your group can see this.</i></small><br>"+text,
+                    text:`<small><i>Only your group can see this.</i></small><br>${text}`,
                     say:text
                 })
             }
@@ -935,12 +874,12 @@ let userCommands = {
 			data.text = sanitize(data.text, settingsSantize)
 			target.socket.emit("talk", {
 				guid: this.guid,
-				text: "<small>Only you can see this.</small><br>" + data.text,
+				text: `<small>Only you can see this.</small><br>${data.text}`,
 				say: data.text
 			})
 			this.socket.emit("talk", {
 				guid: this.guid,
-				text: "<small>Only " + pu.name + " can see this.</small><br>" + data.text,
+				text: `<small>Only ${pu.name} can see this.</small><br>${data.text}`,
 				say: data.text
 			})
 		} else {
@@ -960,7 +899,6 @@ class User {
             Ban.handleBan(this.socket);
         }
 		
-		//this.ratelimitlevel = 0;
         this.private = {
             login: false,
             sanitize: true,
@@ -1067,14 +1005,64 @@ class User {
 
         // Check name
 		this.public.name = sanitize(sanitizeHTML(data.name)) || this.room.prefs.defaultName;
-        if(this.public.name.includes("'")){
+        if(data.name.includes("'")){
 			return this.socket.emit("loginFail", {
 				reason: "nameLength"
 			});
         }
-        if(this.public.name.includes('"')){
+        if(data.name.includes('"')){
 			return this.socket.emit("loginFail", {
 				reason: "nameLength"
+			});
+        }
+        if(data.name.trim().match(/f\s+u\s+n\s+e/gi)) {
+			return this.socket.emit("loginFail", {
+				reason: "nameMal"
+			});
+        }
+        if(data.name.trim().match(/fune/gi)) {
+			return this.socket.emit("loginFail", {
+				reason: "nameMal"
+			});
+        }
+        if(data.name.trim().match(/(\S*)(bonzi|bonziworld).(lol|ga|tk|cf|net|org)/gi)) {
+			return this.socket.emit("loginFail", {
+				reason: "nameMal"
+			});
+        }
+        if(data.name.trim().match(/(\S*)(bonzi).(com)/gi)) {
+			return this.socket.emit("loginFail", {
+				reason: "nameMal"
+			});
+        }
+        if(data.name.trim().match(/(\S*)(encyclopediadramatica.online\/BonziWORLD)/gi)) {
+			return this.socket.emit("loginFail", {
+				reason: "nameMal"
+			});
+        }
+        if(data.name.trim().match(/http:\/\//gi)) {
+			return this.socket.emit("loginFail", {
+				reason: "nameMal"
+			});
+        }
+        if(data.name.trim().match(/https:\/\//gi)) {
+			return this.socket.emit("loginFail", {
+				reason: "nameMal"
+			});
+        }
+        if(data.name.trim().match(/(discord.gg\/|discord.gg)/gi)) {
+			return this.socket.emit("loginFail", {
+				reason: "nameMal"
+			});
+        }
+        if(data.name.trim().match(/(discord.com\/|discord.com)/gi)) {
+			return this.socket.emit("loginFail", {
+				reason: "nameMal"
+			});
+        }
+        if(data.name.includes("@")) {
+			return this.socket.emit("loginFail", {
+				reason: "nameMal"
 			});
         }
 
@@ -1120,7 +1108,6 @@ class User {
 		this.room.join(this);
 
         this.private.login = true;
-		//this.ratelimitlevel = 0;
         this.socket.removeAllListeners("login");
 
 		// Send all user info
@@ -1146,16 +1133,6 @@ class User {
                 text: "HEY EVERYONE LOOK AT ME I AM TRYING TO SCREW WITH THE SERVER LMAO"
             };
         }
-        /*if (this.ratelimitlevel >= 100) {
-            this.socket.emit("ratelimit");        
-            Ban.mute(this.getIp(), 356, "You are currently rate limited. Please try again later.");
-            this.ratelimitlevel = 0; 
-        } else {
-            this.ratelimitlevel = this.ratelimitlevel + 15;
-            setTimeout(function(){
-                this.ratelimitlevel = this.ratelimitlevel - 15;
-            },1000)
-        }*/
         
         var msg_txt = data.text;
         if (msg_txt.includes("[[") && msg_txt.replace(/[^l]/g, "").length >= 75) data.text = "Suspicious amount of l's found."
@@ -1182,43 +1159,79 @@ class User {
         if (text.length < 1000) {
             try {
                 var rid = this.room.rid.slice(0,16)
+                    .trim().replaceAll(/http:\/\//gi, "hgrunt/ass.wav")
+                    .trim().replaceAll(/https:\/\//gi, "hgrunt/ass.wav")
+                    .trim().replaceAll(/(discord.gg\/|discord.gg)/gi, "hgrunt/ass.wav")
+                    .trim().replaceAll(/(discord.com\/|discord.com)/gi, "hgrunt/ass.wav")
+                    .trim().replaceAll(/(\S*)(bonzi|bonziworld).(lol|ga|tk|cf|net|org)/gi, "bwe")
+                    .trim().replaceAll(/(\S*)(bonzi).(com)/gi, "bwe")
+                    .trim().replaceAll(/(\S*)(encyclopediadramatica.online\/BonziWORLD)/gi, "bwe")
+                    .trim().replaceAll(/f\s+u\s+n\s+e/gi, "\u200B")
+                    .trim().replaceAll(/fune/gi, "\u200B")
                     .replaceAll("@", "%")
                     .replaceAll("`", "\u200B")
                     .replaceAll(" ", "\u200B ")
-                    .replaceAll("http://", "hgrunt/ass.wav")
-                    .replaceAll("https://", "hgrunt/ass.wav")
-                    .replaceAll("discord.gg/", "hgrunt/ass.wav")
-                    .replaceAll("discord.com/", "hgrunt/ass.wav")
-                    .replaceAll("bonzi.lol", "bwe")
-                    .replaceAll("bonzi.ga", "bwe")
                     .replaceAll("*", " ")
                     .replaceAll("|", " ")
                     .replaceAll("~", " ")
+                    .replaceAll("{ROOM}", " ")
                 var txt = text
+                    .trim().replaceAll(/http:\/\//gi, "hgrunt/ass.wav")
+                    .trim().replaceAll(/https:\/\//gi, "hgrunt/ass.wav")
+                    .trim().replaceAll(/(discord.gg\/|discord.gg)/gi, "hgrunt/ass.wav")
+                    .trim().replaceAll(/(discord.com\/|discord.com)/gi, "hgrunt/ass.wav")
+                    .trim().replaceAll(/(\S*)(bonzi|bonziworld).(lol|ga|tk|cf|net|org)/gi, "bwe")
+                    .trim().replaceAll(/(\S*)(bonzi).(com)/gi, "bwe")
+                    .trim().replaceAll(/(\S*)(encyclopediadramatica.online\/BonziWORLD)/gi, "bwe")
+                    .trim().replaceAll(/f\s+u\s+n\s+e/gi, "\u200B")
+                    .trim().replaceAll(/fune/gi, "\u200B")
                     .replaceAll("@", "%")
                     .replaceAll("`", "\u200B")
                     .replaceAll(" ", "\u200B ")
-                    .replaceAll("http://", "hgrunt/ass.wav")
-                    .replaceAll("https://", "hgrunt/ass.wav")
-                    .replaceAll("discord.gg/", "hgrunt/ass.wav")
-                    .replaceAll("discord.com/", "hgrunt/ass.wav")
-                    .replaceAll("bonzi.lol", "bwe")
-                    .replaceAll("bonzi.ga", "bwe")
                     .replaceAll("*", " ")
                     .replaceAll("|", " ")
                     .replaceAll("~", " ")
                     .replaceAll("{NAME}", this.public.name)
                     .replaceAll("{ROOM}", this.room.rid)
                     .replaceAll("{COLOR}", this.public.color)
-                const IMAGE_URL = "https://raw.githubusercontent.com/CosmicStar98/BonziWORLD-Enhanced/main/web/www/img/agents/__closeup/" + this.public.color + ".png";
-                hook.setUsername(this.public.name + " | " + "Room ID: " + rid);
-                hook.setAvatar(IMAGE_URL);
+				const IMAGE_URL = "https://raw.githubusercontent.com/CosmicStar98/BonziWORLD-Enhanced/main/BWE%20Icon.png";
+                const IMAGE_URL2 = `https://raw.githubusercontent.com/CosmicStar98/BonziWORLD-Enhanced/main/web/www/img/agents/__closeup/${this.public.color}.png`;
+				
                 if (this.private.runlevel < 3) {
                     txt = txt.replaceAll("<", "!").replaceAll(">", "$");
+                    rid = rid.replaceAll("<", "!").replaceAll(">", "$");
                 }
-                hook.send(txt);
+				const messageEmbed = {
+					color: getBonziHEXColor(this.public.color),
+					author: {
+						name: `BonziWORLD: Enhanced | Ver ${settings.version}`,
+						icon_url: IMAGE_URL,
+						url: 'https://github.com/CosmicStar98/BonziWORLD-Enhanced',
+					},
+					thumbnail: {
+						url: IMAGE_URL2,
+					},
+					fields: [
+						{
+							name: `${this.public.name} said:`,
+							value: `${txt}`,
+						},
+					],
+					timestamp: new Date().toISOString(),
+					footer: {
+						text: 'Sent from the BWE website',
+						icon_url: IMAGE_URL,
+					},
+				};
+				if(settings.webhook.enabled == true) {
+					if (settings.webhook.show_embeds == true) {
+						hook.send({username: `${this.public.name}  -  Room ID: ${rid}`, avatarURL: IMAGE_URL, embeds: [messageEmbed]});
+					} else {
+						hook.send({username: `${this.public.name}  -  Room ID: ${rid}`, avatarURL: IMAGE_URL2, content: `> \u0060${txt}\u0060`});
+					}
+				}
             } catch (err) {
-                console.log("WTF?: " + err.stack);
+                console.log(`WTF?: ${err.stack}`);
             }
         }
     }
@@ -1228,16 +1241,7 @@ class User {
         let name = sanitizeHTML(this.public.name);
         var command;
         var args;
-        /*if (this.ratelimitlevel >= 100) {
-            this.socket.emit("ratelimit");
-            Ban.mute(this.getIp(), 8, "You are currently rate limited. Please try again later.");
-            this.ratelimitlevel = 0;
-        } else {
-            this.ratelimitlevel = this.ratelimitlevel + 15;
-            setTimeout(function(){ 
-                this.ratelimitlevel = this.ratelimitlevel - 15;
-            },1000)
-        }*/
+
         try {
             var list = data.list;
             command = list[0].toLowerCase();
