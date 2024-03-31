@@ -42,6 +42,11 @@ This part is unneeded. The client comes pre-built.
 npm i --force
 node server.js
 ```
+### Server (optional)
+```
+Optionally, you can set a godword
+```
+
 ### Server (nginx)
 <pre><span><code><a href="https://www.youtube.com/watch?v=krcYPrjIDzU" alt="Tutorial" title="Tutorial">Tutorial</a>
 </code></span></pre>
@@ -49,7 +54,7 @@ node server.js
 After this, BonziWORLD Enhanced will be accessible on port 3000. ([localhost:3000](http://localhost:3000 "localhost on port 3000..."))
 <br><br>
 ## Replit/Glitch
-If you are using replit or glitch this project will require additional steps.
+If you are using [replit](https://replit.com) or [glitch](https://glitch.me), this project will require additional steps.
 
 <pre><span><code>open "/json/settings.json" in your prefered text editor and scroll all the way to the bottom,
 find an option called "isReplit" and set it to true.

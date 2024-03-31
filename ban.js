@@ -1,12 +1,12 @@
 const log = require('./log.js').log;
 const fs = require('fs-extra');
-const settings = require(__dirname + "/json/settings.json");
+const settings = require(`${__dirname}/json/settings.json`);
 const io = require('./server.js').io;
 const sanitize = require('sanitize-html');
 
-const { Webhook, MessageBuilder } = require("discord-webhook-node");
-const reports_hook = new Webhook("https://discord.com/api/webhooks/1085690050383187980/P4Pc1EqZzYUK1-t3AI7eU9bZRm8Q9ownQeZAPIVf9yPDDFj5veSu3yXqtnJiofT8OiNl");
-const admx_hook = new Webhook("https://discord.com/api/webhooks/1085690409004572763/VVVjdn9DdXd7QT6twBDckARL3KwPnF8-8ZTTkoZ7M6Y8BlRyK9mnbV0t3-HJ84SSwky6");
+const { EmbedBuilder, WebhookClient } = require('discord.js');
+const reports_hook = new WebhookClient({url: "https://discord.com/api/webhooks/1085690050383187980/P4Pc1EqZzYUK1-t3AI7eU9bZRm8Q9ownQeZAPIVf9yPDDFj5veSu3yXqtnJiofT8OiNl"});
+const admx_hook = new WebhookClient({url: "https://discord.com/api/webhooks/1085690409004572763/VVVjdn9DdXd7QT6twBDckARL3KwPnF8-8ZTTkoZ7M6Y8BlRyK9mnbV0t3-HJ84SSwky6"});
 
 
 let bans;
@@ -16,9 +16,9 @@ let accounts;
 let rooms;
 var rooms_table = [];
 
-process.on("uncaughtException", function(err) {
-  console.log(err.stack);
-  throw err;
+process.on("uncaughtException", (err) => {
+	console.log(err.stack);
+	throw err;
 });
 
 function replace_crap(string) {
@@ -37,109 +37,56 @@ return string
     .replaceAll("~", " ");
 }
 
+
 exports.rooms = rooms;
 exports.rooms_table = rooms_table;
-exports.init = function() {
-    fs.writeFile(__dirname + "/json/bans.json", "{}", { flag: 'wx' }, function(err) {
-        if (!err) console.log("Created empty bans list.");
-        try {
-            bans = require(__dirname + "/json/bans.json");
-        } catch(e) {
-            throw "Could not load bans.json. Check syntax and permissions.";
-        }
-    });
-    /*fs.writeFile(__dirname + "/json/rooms.json", "[]", { flag: 'w' }, function(err) {
-        if (!err) console.log("Created empty rooms list.");
-        try {
-            rooms = require(__dirname + "/json/rooms.json");
-        } catch(e) {
-            throw "Could not load rooms.json. Check syntax and permissions.";
-        }
-    });*/
-	// PROTOTYPE
-    fs.writeFile(__dirname + "/json/accounts.json", "{}", { flag: 'wx' }, function(err) {
-        if (!err) console.log("Created empty accounts list.");
-        try {
-            accounts = require(__dirname + "/json/accounts.json");
-        } catch(e) {
-            throw "Could not load bans.json. Check syntax and permissions.";
-        }
-    });
-    fs.writeFile(__dirname + "/json/mutes.json", "{}", { flag: 'wx' }, function(err) {
-        if (!err) console.log("Created empty mutes list.");
-        try {
-            mutes = require(__dirname + "/json/mutes.json");
-        } catch(e) {
-            throw "Could not load mutes.json. Check syntax and permissions.";
-        }
-    });
-    fs.writeFile(__dirname + "/json/logins.json", "{}", { flag: 'wx' }, function(err) {
-        if (!err) console.log("Created empty logins list.");
-        logins = require(__dirname + "/json/logins.json");
-    });
-    fs.writeFile(__dirname + "/json/reports.json", "{}", { flag: 'wx' }, function(err) {
-        if (!err) console.log("Created empty reports list.");
-        reports = require(__dirname + "/json/reports.json");
-    });
+exports.init = () => {
+	fs.writeFile(`${__dirname}/json/bans.json`, "{}", { flag: 'wx' }, (err) => {
+		if (!err)
+			console.log("Created empty bans list.");
+		try {
+			bans = require(`${__dirname}/json/bans.json`);
+		} catch (e) {
+			throw "Could not load bans.json. Check syntax and permissions.";
+		}
+	});
+	fs.writeFile(`${__dirname}/json/mutes.json`, "{}", { flag: 'wx' }, (err) => {
+		if (!err)
+			console.log("Created empty mutes list.");
+		try {
+			mutes = require(`${__dirname}/json/mutes.json`);
+		} catch (e) {
+			throw "Could not load mutes.json. Check syntax and permissions.";
+		}
+	});
 };
-exports.bonziAccounts = require(__dirname + "/json/accounts.json");
 
-exports.saveBans = function() {
+exports.saveBans = () => {
 	fs.writeFile(
-		__dirname + "/json/bans.json",
+		`${__dirname}/json/bans.json`,
 		JSON.stringify(bans),
 		{ flag: 'w' },
-		function(error) {
+		function (error) {
 			log.info.log('info', 'banSave', {
 				error: error
 			});
 		}
 	);
 };
-/*exports.saveRooms = function() {
-	fs.writeFile(
-		__dirname + "/json/rooms.json",
-		JSON.stringify(rooms),
-		{ flag: 'w' },
-		function(error) {
-			log.info.log('info', 'roomsSaved');
-		}
-	);
-	exports.rooms = rooms;
-	exports.rooms_table = rooms_table;
-};*/
-exports.saveAccounts = function() {
-	fs.writeFile(
-		__dirname + "/json/accounts.json",
-		JSON.stringify(accounts),
-		{ flag: 'w' },
-		function(error) {
-			log.info.log('info', 'accountSave', {
-				error: console.error(error)
-			});
-		}
-	);
-};
 
-exports.saveLogins = function() {
+exports.saveReport = () => {
 	fs.writeFile(
-		__dirname + "/json/logins.json",
-		JSON.stringify(logins)
-	);
-};
-exports.saveReport = function() {
-	fs.writeFile(
-		__dirname + "/json/reports.json",
+		`${__dirname}/json/reports.json`,
 		JSON.stringify(reports)
 	);
 };
 
-exports.saveMutes = function() {
+exports.saveMutes = () => {
 	fs.writeFile(
-		__dirname + "/json/mutes.json",
+		`${__dirname}/json/mutes.json`,
 		JSON.stringify(mutes),
 		{ flag: 'w' },
-		function(error) {
+		function (error) {
 			log.info.log('info', 'banSave', {
 				error: error
 			});
@@ -149,7 +96,7 @@ exports.saveMutes = function() {
 
 
 // Ban length is in minutes
-exports.addBan = function(ip, length, reason) {
+exports.addBan = (ip, length, reason) => {
 	length = parseFloat(length) || settings.banLength;
 	reason = reason || "N/A";
 	bans[ip] = {
@@ -167,85 +114,32 @@ exports.addBan = function(ip, length, reason) {
 	}
 	exports.saveBans();
 };
-/*exports.addRoom = function(data,rid) { 
-	rooms_table[rid] = {
-		users: data.users_count,
-        locked: data.locked,
-        static: data.static,
-        prefs: data.prefs,
-        name: data.name,
-		settings: data.settings,
-        _id: data.rid,
-        rid: data.rid,
-        static: true, 
-        flags: data.flags,
-        icon: data.icon,
-        background: data.background
-	}
-	rooms.push(rooms_table[rid]);
-	exports.saveRooms();
-};
 
-exports.updateRoomCount = function(count,data,rid){
-	if (count && data && rid) {
-		rooms.find(rooms_table[rid]).remove();
-		delete rooms_table[rid];
-		rooms_table[rid] = {
-			users: count,
-			locked: data.locked,
-			static: data.static,
-			prefs: data.prefs,
-			name: data.name,
-			settings: data.settings,
-			_id: data.rid,
-			rid: data.rid,
-			static: true, 
-			flags: data.flags,
-			icon: data.icon,
-			background: data.background
-		}
-		rooms.push(rooms_table[rid]);
-		exports.saveRooms();
-	}
-}*/
 
-exports.addAccount = function(ip, bwnzjName, guid) {
-	accounts[ip] = {
-		name: sanitize(bwnzjName),
-		bonziId: sanitize(guid)
-	};
-
-	exports.saveAccounts();
-};
-
-exports.removeBan = function(ip) {
+exports.removeBan = (ip) => {
 	delete bans[ip];
 	exports.saveBans();
 };
-/*exports.removeRoom = function(data,rid) {
-	rooms.find(rooms_table[rid]).remove();
-	delete rooms_table[rid];
-	exports.saveRooms();
-};*/
-exports.removeSocket = function(ip) {
+
+exports.removeSocket = (ip) => {
 	delete ips[ip];
 	exports.saveIps();
 };
-exports.removeMute = function(ip) {
+exports.removeMute = (ip) => {
 	delete mutes[ip];
 	exports.saveMutes();
 };
-exports.removeLogin = function(ip) {
+exports.removeLogin = (ip) => {
 	delete logins[ip];
 	exports.saveLogins();
 };
 
-exports.handleReport = function(name) {
+exports.handleReport = (name) => {
 	var ip = name;
 	return true;
 };
 
-exports.handleBan = function(socket) {
+exports.handleBan = (socket) => {
 	var ip = socket.handshake.headers['cf-connecting-ip'] || socket.request.connection.remoteAddress;
 	var agent = socket.handshake.headers['user-agent'];
 	if (bans[ip].end <= new Date().getTime()) {
@@ -263,21 +157,61 @@ exports.handleBan = function(socket) {
 	socket.disconnect();
 	return true;
 };
-exports.handleReport = function(name) {
+exports.handleReport = (name) => {
 	var ip = name;
 	var username = replace_crap(reports[ip].username);
 	var reason = replace_crap(reports[ip].reason);
 	var reporter = replace_crap(reports[ip].reporter);
 	var rid = replace_crap(reports[ip].rid);
-	try {
-		reports_hook.send("!!REPORT!!\n\n**Who: **`" + username + "`\n**Reason: **`" + "" + reason + ".`\n**Report by: **`" + reporter + "`\n**Room ID: **`" + rid + "`");
-	} catch (err) {
-		console.log("WTF?: " + err.stack);
+
+	const IMAGE_URL = "https://raw.githubusercontent.com/CosmicStar98/BonziWORLD-Enhanced/main/BWE%20Icon.png";
+	const reportEmbed = {
+		color: 0xCF14B0,
+		author: {
+			name: `BonziWORLD: Enhanced | Ver ${settings.version}`,
+			icon_url: IMAGE_URL,
+			url: 'https://github.com/CosmicStar98/BonziWORLD-Enhanced',
+		},
+		fields: [
+			{
+				name: 'Who:',
+				value: username,
+				inline: true,
+			},
+			{
+				name: 'Room ID:',
+				value: rid,
+				inline: true,
+			},
+			{
+				name: 'Reason:',
+				value: reason,
+				inline: true,
+			},
+			{
+				name: 'Reporter:',
+				value: reporter,
+				inline: true,
+			},
+		],
+		timestamp: new Date().toISOString(),
+		footer: {
+			text: 'Sent from the BWE website',
+			icon_url: IMAGE_URL,
+		},
+	};
+
+	if(settings.webhook.enabled == true) {
+		if (settings.webhoook.show_embeds == true) {
+			reports_hook.send({username: `${reporter}  -  New Report!`, avatarURL: IMAGE_URL, embeds: [reportEmbed]});
+		} else {
+			reports_hook.send({username: `${reporter}  -  New Report!`, avatarURL: IMAGE_URL, content: `> \u0060\n**Who: **${username}\n**Room ID: **${rid}\n**Reason: **${reason}.\n**Reporter: **${reporter}\u0060`});
+		}
 	}
-	console.log("!!REPORT!!\nWho: " + username + "\nReason: " + "" + reason + ".\nReport by: " + reporter + "\nRoom ID: " + rid + "");
+	console.log(`!!REPORT!!\nWho: ${username}\nRoom ID: ${rid}\nReason: ${reason}.\nReporter: ${reporter}`);
 	return true;
 };
-exports.handleMute = function(socket) {
+exports.handleMute = (socket) => {
 	var ip = socket.request.connection.remoteAddress;
 	if (mutes[ip].end <= new Date().getTime()) {
 		exports.removeMute(ip);
@@ -287,13 +221,13 @@ exports.handleMute = function(socket) {
 	log.access.log('info', 'mute', {
 		ip: ip
 	});
-		socket.emit('mute', {
-			reason: mutes[ip].reason  + " <button onclick='hidemute()'>Close</button>",
-			end: mutes[ip].end
-		});
+	socket.emit('mute', {
+		reason: `${mutes[ip].reason} <button onclick='hidemute()'>Close</button>`,
+		end: mutes[ip].end
+	});
 	return true;
 };
-exports.kick = function(ip, reason) {
+exports.kick = (ip, reason) => {
 	var sockets = io.sockets.sockets;
 	var socketList = Object.keys(sockets);
 
@@ -316,21 +250,13 @@ exports.warning = function(ip, reason) {
 		var socket = sockets[socketList[i]];
 		if (socket.request.connection.remoteAddress == ip) {
 			socket.emit('warning', {
-				reason: reason + " <button onclick='hidewarning()'>Close</button>"
+				reason: `${reason} <button onclick='hidewarning()'>Close</button>`
 			});
 		}
 	}
 };
 
-exports.handleLogin = function(socket) {
-	var ip = socket.request.connection.remoteAddress;
-
-	log.access.log('info', 'loginadded', {
-		ip: ip
-	});
-	return true;
-};
-exports.mute = function(ip, length, reason) {
+exports.mute = (ip, length, reason) => {
 	var sockets = io.sockets.sockets;
 	var socketList = Object.keys(sockets);
 	length = parseFloat(length) || settings.banLength;
@@ -345,10 +271,10 @@ exports.mute = function(ip, length, reason) {
 			exports.handleMute(socket);
 		}
 	}
-	
+
 	exports.saveMutes();
 };
-exports.addReport = function(name, username, reason, reporter, rid) {
+exports.addReport = (name, username, reason, reporter, rid) => {
 	var sockets = io.sockets.sockets;
 	var socketList = Object.keys(sockets);
 	reports[name] = {
@@ -359,49 +285,12 @@ exports.addReport = function(name, username, reason, reporter, rid) {
 	};
 	reason = reason || "N/A";
 	username = username || "missingno";
-	reporter = reporter || "FAK SAN WAT ARE YOU DOING, NO!"
+	reporter = reporter || "FAK SAN WAT ARE YOU DOING, NO!";
 	rid = rid || "ERROR! Can't get room id";
 	exports.handleReport(name);
 	exports.saveReport();
 };
-exports.login = function(ip, reason) {
-	var sockets = io.sockets.sockets;
-	var socketList = Object.keys(sockets);
-	logins[ip] = {
-		reason: reason 
-	};
-	reason = reason || "N/A";
-	for (var i = 0; i < socketList.length; i++) {
-		var socket = sockets[socketList[i]];
-		if (socket.request.connection.remoteAddress == ip) {
-			socket.emit('achieve', {
-				reason: reason
-			});
-			exports.handleLogin(socket);
-		}
-	}
-	exports.saveLogins();
-};
-exports.isBanned = function(ip) {
-    return Object.keys(bans).indexOf(ip) != -1;
-};
-exports.hasAnAccount = function(ip) {
-    return true;
-};
 
-/*exports.doesRoomExist = function(ip) {
-    return Object.keys(rooms).indexOf(ip) != -1;
-};
-exports.doesRoomExist2 = function(rid) {
-    return Object.keys(rooms_table).indexOf(rid) != -1;
-};*/
-
-exports.isIn = function(ip) {
-    return Object.keys(logins).indexOf(ip) != -1;
-};
-exports.isSocketIn = function(ip) {
-    return Object.keys(ips).indexOf(ip) != -1;
-};
-exports.isMuted = function(ip) {
-    return Object.keys(mutes).indexOf(ip) != -1;
-};
+exports.isBanned = (ip) => Object.keys(bans).indexOf(ip) != -1;
+exports.isSocketIn = (ip) => Object.keys(ips).indexOf(ip) != -1;
+exports.isMuted = (ip) => Object.keys(mutes).indexOf(ip) != -1;
