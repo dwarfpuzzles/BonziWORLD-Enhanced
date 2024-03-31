@@ -41,6 +41,13 @@ body, html  {
     display:block;
     padding-left:3px
 }
+
+.quote {
+    border-left: 3px solid grey;
+    display:block;
+    padding-left:3px
+}
+
 [data-style*="click"] {
     cursor: pointer;
 }
@@ -616,7 +623,7 @@ body.vaporwave #chat_log  {
 	margin-bottom: 28px;
 }
 body.vaporwave #chat_tray  {
-    background-image: url("../../img/desktop/__Themes/Vaporwave/notif_left-vaporwave.png"), url("../../img/desktop/__Themes/Vaporwave/notif_right-vaporwave.png"), url("../../img/desktop/__Themes/Vaporwave/notif-vaporwave.png");
+    background-image: url("../../img/desktop/__Themes/Vaporwave/tray_left-vaporwave.png"), url("../../img/desktop/__Themes/Vaporwave/tray_right-vaporwave.png"), url("../../img/desktop/__Themes/Vaporwave/tray-vaporwave.png");
     background-repeat: no-repeat;
     background-position: left, right, left;
     background-size: 5px 28px, 3px 28px, 100% 100%;
@@ -667,7 +674,7 @@ body.vaporwave #chat_send:active  {
     z-index: 40;
 }
 #chat_tray  {
-    background-image: url("../../img/desktop/notif_left.png"), url("../../img/desktop/notif.png");
+    background-image: url("../../img/desktop/tray_left.png"), url("../../img/desktop/tray.png");
     background-repeat: no-repeat;
     background-position: left;
     background-size: 5px 30px, 100% 100%;
@@ -702,9 +709,10 @@ body.vaporwave #chat_send:active  {
 #chat_send:not(.disabled):hover  {
     background-position: 0 -33px;
 }
-#chat_send:not(.disabled):active + input  {
+#chat_send:not(.disabled):active  {
     background-position: 0 -67px;
 }
+
 #chat_message_cont  {
     padding: 4px;
 }
@@ -717,12 +725,14 @@ body.vaporwave #chat_send:active  {
     filter: drop-shadow(0px 0px 7px #5A5A5A);
 }
 #room_info  {
+    z-index: 1;
+    text-shadow: 2px 2px 8px #0e0e0e8a;
     color: rgba(255, 255, 255, 0.5);
     font-weight: bold;
     line-height: 125%;
     text-align: right;
     padding: 7px;
-    font-size: 10px;
+    font-size: 11px;
     position: absolute;
     bottom: 30px;
     right: 0;
@@ -970,6 +980,7 @@ body.vaporwave #chat_send:active  {
     overflow: hidden;
 }
 .message_cont_arcade  {
+    z-index: 1;
     position: absolute;
     max-width: 100%;
     height: auto;
@@ -1043,19 +1054,7 @@ body.banned #page_login, body.kicked #page_login  {
 .video-link.youtube:hover, .video-link.youtube:active  {
     color: #ef5350;
 }
-#room_info  {
-    color: rgba(255, 255, 255, 0.5);
-    font-weight: bold;
-    line-height: 125%;
-    text-align: right;
-    padding: 7px;
-    font-size: 10px;
-    position: absolute;
-    bottom: 30px;
-    right: 0;
-    user-select: text;
-    -webkit-user-select: text;
-}
+
 .blur-overlay  {
     position: absolute;
     right: 0px;
@@ -1446,20 +1445,8 @@ img.emoji  {
 .bubble_media_player  {
     width: auto !important;
 }
-.bonzi_status  {
-    position: absolute;
-    border-style: solid;
-    border-width: 4px 12px 4px 0;
-    border-radius: 7px;
-    border: #000000 solid 1px;
-    padding: 4px;
-    background: #ffffe1;
-    font-size: 12px;
-    color: #000;
-    top: -22px;
-    width: max-content;
-}
-#themes_icon  {
+#themes_btn  {
+    z-index: 1;
     color: rgba(255, 255, 255, 0.5);
     font-weight: bold;
     line-height: 125%;
@@ -1467,10 +1454,10 @@ img.emoji  {
     padding: 7px;
     font-size: 10px;
     position: absolute;
-    left: 0;
 }
-#arcade_icon  {
-    image-rendering: pixelated;
+
+#arcade_btn  {
+    z-index: 1;
     color: rgba(255, 255, 255, 0.5);
     font-weight: bold;
     line-height: 125%;
@@ -1478,12 +1465,12 @@ img.emoji  {
     padding: 7px;
     font-size: 10px;
     position: absolute;
-    left: 0;
 }
 
 #arcade_label {
+    text-shadow: 2px 2px 8px #0e0e0e8a;
     letter-spacing: 1px;
-    font-size: 11px;
+    font-size: 13.5px;
     padding: 5px;
     margin-top: 5px;
     margin-right: 8px;
@@ -1492,13 +1479,43 @@ img.emoji  {
 }
 
 #themes_label {
+    text-shadow: 2px 2px 8px #0e0e0e8a;
     letter-spacing: 1px;
-    font-size: 11px;
+    font-size: 13.5px;
     padding: 5px;
     margin-top: 5px;
     margin-right: 8px;
     font-weight: 700;
     color: #fdfdfdba;
+}
+
+#arcade_btn {
+    bottom: 180px;
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+#arcade_btn.log-maximized {
+    bottom: 180px;
+}
+
+#arcade_btn.log-minimized {
+    bottom: 52px;
+}
+
+#themes_btn {
+    left: 97px;
+    bottom: 180px;
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+#themes_btn.log-maximized {
+    left: 97px;
+    bottom: 180px;
+}
+
+#themes_btn.log-minimized {
+    left: 97px;
+    bottom: 52px;
 }
 
 ::-moz-selection  {
@@ -1830,32 +1847,6 @@ audio::-webkit-media-controls-time-remaining-display  {
 }
 
 #room_info.log-minimized {
-    bottom: 50px;
-}
-
-#arcade_icon {
-    bottom: 270px;
-    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-#arcade_icon.log-maximized {
-    bottom: 270px;
-}
-
-#arcade_icon.log-minimized {
-    bottom: 140px;
-}
-
-#themes_icon {
-    bottom: 180px;
-    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-#themes_icon.log-maximized {
-    bottom: 180px;
-}
-
-#themes_icon.log-minimized {
     bottom: 50px;
 }
 
