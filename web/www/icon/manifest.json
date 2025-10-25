@@ -1,8 +1,8 @@
 {
   "$schema": "https://json.schemastore.org/web-manifest-combined.json",
-  "name": "BonziWORLD - Enhanced",
-  "short_name": "BWE",
-  "description": "The global leader in the *BEST* gorilla-based chat clients!",
+  "name": "GreenWORLD - Enhanced",
+  "short_name": "GWE",
+  "description": "The global leader in the *BEST* green-themed chat clients!",
   "icon": [{
     "src": "/icon/icon-128x128.png",
       "sizes": "128x128",
@@ -32,6 +32,6 @@
   "display_override": ["window-controls-overlay"],
   "scope": "./",
   "start_url": "/index.html",
-  "background_color": "#8b5adc",
-  "theme_color": "#8b5adc"
+  "background_color": "#4a7c2e",
+  "theme_color": "#4a7c2e"
 }

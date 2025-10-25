@@ -109,9 +109,49 @@ const log = Log.log;
 const Ban = require("./ban.js");
 Ban.init();
 
+// API Routes
+app.get('/api/room/join', function(req, res) {
+  const roomId = req.query.rid;
+  
+  if (!roomId) {
+    return res.status(400).json({
+      success: false,
+      error: 'Room ID (rid) parameter is required'
+    });
+  }
+  
+  // Validate room ID format (basic validation)
+  if (typeof roomId !== 'string' || roomId.length < 1 || roomId.length > 50) {
+    return res.status(400).json({
+      success: false,
+      error: 'Invalid room ID format'
+    });
+  }
+  
+  // Return room joining information
+  res.json({
+    success: true,
+    roomId: roomId,
+    serverUrl: `http://localhost:${port}`,
+    joinUrl: `/?room=${encodeURIComponent(roomId)}`,
+    websocketUrl: `ws://localhost:${port}`,
+    timestamp: new Date().toISOString()
+  });
+});
+
+// API health check
+app.get('/api/health', function(req, res) {
+  res.json({
+    status: 'healthy',
+    server: 'GreenWORLD',
+    timestamp: new Date().toISOString(),
+    port: port
+  });
+});
+
 // Start actually listening
 server.listen(port, function() {
-  console.log(" Welcome to BonziWORLD Enhanced!!\n", "HTTP Express Server listening on port " + port + "\n", "=+.----------------*-<|{ Logs }|>-*----------------.+=\n");
+  console.log(" Welcome to GreenWORLD!!\n", "HTTP Express Server listening on port " + port + "\n", "=+.----------------*-<|{ Logs }|>-*----------------.+=\n");
 });
 app.use(express.static(__dirname + "/public"));
 

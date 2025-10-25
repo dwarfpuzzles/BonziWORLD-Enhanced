@@ -1,24 +1,17 @@
-# BonziWORLD Enhanced
+# GreenWORLD (known as GreenWORLD Enhanced)
 
-**This bonziworld respository houses the source code to BonziWORLD: Enhanced.**
-<br>
-The source code has been made public because I would like to move on from this project and work on something else. Since it's just been sitting here collecting dust, I figured I should make this public. Who knows, maybe somebody will find this useful.
+**This bonziworld respository houses the source code to GreenWORLD.**
 <br><br>
 ## What is this?
-BonziWORLD Enhanced is a fork of vanilla BonziWORLD which provides simple qol improvements and bug fixes to the original.
+GreenWORLD is a fork of vanilla BonziWORLD which provides simple qol improvements and bug fixes to the original.
 <br><br>
-
-#### Quick Links
-- [TODO](TODO.md "Things I need to work on...")
-- [SETUP](SETUP.md "View the setup instructions for this project...")
-- [LICENSE](LICENSE.md "View this project's license...")
 
 <hr>
 
 ### License & Copyright
 MIT
 
-Copyright (c) 2023-2026 Cosmic
+Copyright (c) 2025 Brickmous
 
 
 <hr>
