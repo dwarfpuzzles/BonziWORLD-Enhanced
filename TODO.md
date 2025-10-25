@@ -2,10 +2,10 @@
 
 <hr>
 
-- [ ] Add an api for joining rooms (eg. http://localhost/api/room/join:rid) [**0% done**]
-- [ ] Trasform GreenWORLD into a Green-style [**0% done**]
-- [ ] Update the favicon [**0% done**]
-- [ ] Change the logo [**0% done**]
-- [ ] Remove all bonzi colors (expect for green) [**0% done**]
+- [x] Add an api for joining rooms (eg. http://localhost/api/room/join:rid) [**100% done**]
+- [x] Trasform GreenWORLD into a Green-style [**100% done**]
+- [x] Update the favicon [**100% done**]
+- [x] Change the logo [**100% done**]
+- [x] Remove all bonzi colors (expect for green) [**100% done**]
 
 <hr>

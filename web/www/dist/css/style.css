@@ -137,7 +137,7 @@ body, html  {
     padding: 4px 3px;
     border: none;
     border-radius: 3px;
-    box-shadow: 2px 2px 2px #13316f;
+    box-shadow: 2px 2px 2px #2d5016;
     outline: none;
     background: #fff;
     color: #000;
@@ -363,7 +363,7 @@ body.side-bar-visible #room_background_wrapper  {
     left: 50%;
 }
 body  {
-    background-color: #421f60;
+    background-color: #2d5016;
 }
 html, body, div, span, applet, object, iframe, h1, h2, h3, h4, h5, h6, p, blockquote, pre, a, abbr, acronym, address, big, cite, code, del, dfn, em, img, ins, kbd, q, s, samp, small, strike, strong, sub, sup, tt, var, b, u, i, center, dl, dt, dd, fieldset, form, label, legend, table, caption, tbody, tfoot, thead, tr, th, td, article, aside, canvas, details, embed, figure, figcaption, footer, header, hgroup, menu, nav, output, ruby, section, summary, time, mark, audio, video  {
     margin: 0;
@@ -596,7 +596,7 @@ input[type="text"]  {
     color: #789922;
 }
 body.vaporwave #content  {
-    background-color: #008080;
+    background-color: #2d5016;
     background-image: url("../../img/desktop/__Themes/Vaporwave/logo-vaporwave.png"), url("../../img/desktop/__Themes/Vaporwave/bonzi-vaporwave.png"), url("../../img/desktop/__Themes/Vaporwave/wallpaper-vaporwave.png");
     background-position: top left, center, center;
     background-repeat: no-repeat;
@@ -651,7 +651,7 @@ body.vaporwave #chat_send:active  {
     background-position: 0 -56px;
 }
 #content  {
-    background-color: #6d33a0;
+    background-color: #4a7c2e;
     background-image: url("../../img/desktop/logo.png"), url("../../img/desktop/bonzi.png");
     background-position: top left, center;
     background-repeat: no-repeat;
@@ -739,7 +739,7 @@ body.vaporwave #chat_send:active  {
     background-image: url("../../img/desktop/tile.png");
 }
 #page_login  {
-    background-color: #8b5adc;
+    background-color: #5a8c3a;
     background-image: url("../../img/logon/logo.png"), url("../../img/logon/top.png"), url("../../img/logon/bottom.png"), url("../../img/logon/topleft.png"), url("../../img/logon/divider.png");
     background-position: center, top, bottom, top left, center;
     background-size: auto, 100% 100px, 100% 122px, auto, 1px 100%;
